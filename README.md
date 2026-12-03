@@ -18,11 +18,41 @@ Microservicio de OCR y análisis semántico para el backend de HelpCopies ERP (`
    - `POST /extract` con ruta en disco compartido `file_path` (máxima velocidad en Docker con volumen compartido).
 
 ## Ejecución Local
-```bash
+
+### Windows (PowerShell)
+En Windows no siempre está agregado `Scripts\` al `PATH` del sistema (por eso `uvicorn` directo da error). Podés iniciarlo de cualquiera de estas 3 formas:
+
+**Opción 1: Script directo con el entorno virtual (`venv`)**
+```powershell
+# Desde la raíz del proyecto (Helpscan)
+.\ocr-service\start-ocr.ps1
+
+# O si ya estás dentro de la carpeta ocr-service
+.\start-ocr.ps1
+```
+
+**Opción 2: Activando el entorno virtual manualmente**
+```powershell
+cd ocr-service
+python -m venv venv # solo la primera vez si no existe
+.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+python -m uvicorn app.main:app --reload --port 8000
+```
 
+**Opción 3: Usando el Python global (si ya corriste `pip install -r requirements.txt` sin `venv`)**
+```powershell
+cd ocr-service
+python -m uvicorn app.main:app --reload --port 8000
+```
 
+### Linux / macOS
+```bash
+cd ocr-service
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python3 -m uvicorn app.main:app --reload --port 8000
 ```
 
 ## Ejecución con Docker
